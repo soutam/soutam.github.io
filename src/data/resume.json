@@ -1,0 +1,141 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Soutam Paul",
+	"image": "photo.jpg",
+    "label": "Onshore Tech Lead / Senior Java Developer",
+    "email": "your.personal.email@example.com",
+    "url": "",
+    "summary": "Java and Spring Boot engineer with 12+ years of experience building and modernizing enterprise systems for large US and UK clients. Specializes in moving legacy on-premises applications to cloud-native microservices on Azure, Google Cloud and AWS, and in REST API and integration design.",
+    "location": { "city": "", "region": "", "countryCode": "" },
+    "profiles": [
+      { "network": "LinkedIn", "username": "paulsoutam", "url": "https://www.linkedin.com/in/paulsoutam" }
+    ]
+  },
+  "work": [
+    {
+      "name": "Cognizant Technology Solutions",
+      "position": "Onshore Tech Lead / Senior Developer",
+      "startDate": "2018-01",
+      "summary": "Technical lead on cloud modernization, integration and customer-experience programs for a leading US food-service client.",
+      "highlights": [
+        "Re-engineered contact-center systems into cloud-native microservices on Azure (Innovative Customer Experience)",
+        "Transformed a legacy on-premises back-office and above-store system into a cloud-native application (Store Tech Modernization)",
+        "Built REST microservices on Google Cloud for the drive-up pick-up delivery model (Drive Up Pick Up)",
+        "Delivered POS integration with a third-party kitchen and delivery management system (Dragon Tail Integration)"
+      ]
+    },
+    {
+      "name": "Tata Consultancy Services",
+      "position": "Java Developer",
+      "startDate": "2013-11",
+      "endDate": "2017-12",
+      "summary": "Enhanced a web-based broadband ordering system for a leading UK telecom provider.",
+      "highlights": [
+        "Built feature enhancements on a Struts/J2EE ordering platform backed by Oracle and WebLogic"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Innovative Customer Experience",
+      "entity": "Cognizant Technology Solutions",
+      "startDate": "2023-04",
+      "description": "Enhancing contact-center operations and re-engineering integrations with cloud-native microservices to build a cost-effective ecosystem.",
+      "keywords": ["JSP", "JavaScript", "Ajax", "Spring", "J2EE", "JDBC", "Oracle", "Tomcat", "Azure DevOps", "Azure App Service", "Application Insights", "GitHub Workflows", "PowerShell"]
+    },
+    {
+      "name": "Store Tech Modernization",
+      "entity": "Cognizant Technology Solutions",
+      "startDate": "2021-12",
+      "endDate": "2023-03",
+      "description": "Transformed a legacy on-premises back-office and above-store system into a cloud-native application to improve operational efficiency and reduce costs.",
+      "keywords": ["JSP", "JavaScript", "Ajax", "Java Swing", "Spring Boot", "J2EE", "Hibernate", "PostgreSQL", "Jenkins", "Google Cloud"]
+    },
+    {
+      "name": "Drive Up Pick Up",
+      "entity": "Cognizant Technology Solutions",
+      "startDate": "2021-07",
+      "endDate": "2021-11",
+      "description": "REST microservice on Google Cloud supporting the pandemic-era drive-up pick-up delivery model, giving the business a more robust, controlled and managed application.",
+      "keywords": ["Spring Boot", "Google Cloud", "Cloud Functions", "Datastore", "Jenkins", "JIRA", "Confluence", "ReadyAPI"]
+    },
+    {
+      "name": "Dragon Tail Integration",
+      "entity": "Cognizant Technology Solutions",
+      "startDate": "2020-10",
+      "endDate": "2021-07",
+      "description": "Integration between the POS system and the third-party Dragon Tail kitchen and delivery management system.",
+      "keywords": ["JSP", "JavaScript", "Ajax", "Java Swing", "Spring", "Hibernate", "PostgreSQL", "Jenkins"]
+    },
+    {
+      "name": "Pricing Administration",
+      "entity": "Cognizant Technology Solutions",
+      "startDate": "2020-01",
+      "endDate": "2020-10",
+      "description": "Web application that lets back-office users update store menu prices from a single centralized interface for a leading US pizza retailer.",
+      "keywords": ["Angular 9", "Spring Boot", "Google Cloud", "Jenkins", "Azure AD", "OAuth 2.0"]
+    },
+    {
+      "name": "Promo API Development",
+      "entity": "Cognizant Technology Solutions",
+      "startDate": "2020-01",
+      "endDate": "2020-04",
+      "description": "REST endpoint serving promo details from Firestore, plus an ETL job migrating promo data from an on-premises database to Google Cloud Firestore.",
+      "keywords": ["Spring Boot", "Google Cloud", "Firestore", "Oracle", "ETL", "Jenkins"]
+    },
+    {
+      "name": "Unified Agent Desktop",
+      "entity": "Cognizant Technology Solutions",
+      "startDate": "2019-10",
+      "endDate": "2020-01",
+      "description": "Unified web interface for call-center agents to place and look up orders by phone.",
+      "keywords": ["Vue.js", "Spring Boot", "Spring JDBC Template", "AWS", "AWS CodePipeline", "MySQL"]
+    },
+    {
+      "name": "Mapping Enhancement",
+      "entity": "Cognizant Technology Solutions",
+      "startDate": "2019-01",
+      "endDate": "2019-09",
+      "description": "Enhanced Google Maps functionality across applications in the client's ecosystem.",
+      "keywords": ["JSP", "JavaScript", "Ajax", "Java Swing", "Spring", "Hibernate", "PostgreSQL", "Jenkins"]
+    },
+    {
+      "name": "Sales Modernization",
+      "entity": "Cognizant Technology Solutions",
+      "startDate": "2018-11",
+      "endDate": "2018-12",
+      "description": "Web interface for franchise stores to generate, consolidate and submit sales reports.",
+      "keywords": ["Spring Boot", "Spring JDBC Template", "AWS", "AWS CodePipeline", "Oracle"]
+    },
+    {
+      "name": "Mapping Transformation",
+      "entity": "Cognizant Technology Solutions",
+      "startDate": "2018-01",
+      "endDate": "2018-10",
+      "description": "Replaced MapQuest with Google Maps functionality across applications in the client's ecosystem.",
+      "keywords": ["JSP", "JavaScript", "Ajax", "Java Swing", "Spring", "Hibernate", "PostgreSQL", "Jenkins", "Payara"]
+    },
+    {
+      "name": "Broadband Ordering System",
+      "entity": "Tata Consultancy Services",
+      "startDate": "2013-11",
+      "endDate": "2017-12",
+      "description": "Feature enhancements to a web-based broadband ordering system used to place requests with a leading UK telecom provider.",
+      "keywords": ["JSP", "JavaScript", "Ajax", "Struts", "J2EE", "JDBC", "Oracle", "WebLogic"]
+    }
+  ],
+  "skills": [
+    { "name": "Backend (primary)", "level": "Expert", "keywords": ["Core Java 8", "J2EE", "Spring", "Spring Boot", "RESTful Web Services", "Microservices", "ANSI SQL", "OAuth 2.0"] },
+    { "name": "Frontend (secondary)", "keywords": ["HTML", "CSS", "Bootstrap", "JavaScript", "Ajax", "JSP", "Angular 9", "Vue.js", "React", "jQuery"] },
+    { "name": "Cloud", "keywords": ["Azure Web Apps", "Azure Application Insights", "Google Cloud", "AWS"] },
+    { "name": "DevOps", "keywords": ["Jenkins", "Azure DevOps", "GitHub Workflows", "Docker", "Terraform"] },
+    { "name": "Tools", "keywords": ["Git", "SVN", "JIRA", "Bitbucket", "IntelliJ", "Eclipse", "Postman", "SoapUI", "JMeter", "pgAdmin", "SQL Developer", "PL/SQL", "UNIX", "PowerShell"] }
+  ],
+  "certificates": [
+    { "name": "CCAF", "issuer": "Anthropic", "date": " June 05, 2026","image":"badges/claude-certified-architect-foundations.png", "url": "https://www.credly.com/badges/dd1b6229-861d-4bd5-90e2-9326dbd89354/public_url" }
+  ],
+  "education": [],
+  "languages": [],
+  "meta": { "version": "1.0.0", "lastModified": "2026-12-20" }
+}

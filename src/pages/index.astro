@@ -1,0 +1,222 @@
+---
+import Base from '../layouts/Base.astro';
+import resume from '../data/resume.json';
+
+const { basics, work, projects, skills, certificates, education } = resume;
+
+// ---- Site settings (edit here, not in the JSON) -----------------------------
+const NOINDEX = false; // true = ask search engines not to list this page
+// Filter buttons above the project grid. Each matches project keywords (case-insensitive, partial).
+const FILTERS = ['Spring Boot', 'Google Cloud', 'AWS', 'Azure', 'Oracle', 'PostgreSQL'];
+// -----------------------------------------------------------------------------
+
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt = (ym?: string) => {
+  if (!ym) return 'Present';
+  const [y, m] = ym.split('-');
+  return `${MONTHS[Number(m) - 1]} ${y}`;
+};
+const range = (s: string, e?: string) => `${fmt(s)} – ${fmt(e)}`;
+
+// Newest first; ongoing work always on top.
+const sortedProjects = [...projects].sort((a, b) =>
+  (b.endDate ?? '9999-99').localeCompare(a.endDate ?? '9999-99') ||
+  b.startDate.localeCompare(a.startDate));
+const sortedWork = [...work].sort((a, b) =>
+  (b.endDate ?? '9999-99').localeCompare(a.endDate ?? '9999-99'));
+
+const tagsFor = (p: { keywords?: string[] }) =>
+  FILTERS.filter(f => (p.keywords ?? []).some(k => k.toLowerCase().includes(f.toLowerCase())));
+
+const activeFilters = FILTERS.filter(f => sortedProjects.some(p => tagsFor(p).includes(f)));
+const hasEmail = basics.email && !basics.email.includes('example.com');
+const linkedin = basics.profiles?.find(p => p.network === 'LinkedIn');
+const github = basics.profiles?.find(p => p.network === 'GitHub');
+const lastModified = (resume as any).meta?.lastModified;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+// Local files (e.g. "photo.jpg") resolve from /public; full https:// URLs are left alone.
+const asset = (p?: string) => (!p ? '' : /^https?:\/\//.test(p) ? p : base + p.replace(/^\//, ''));
+const photo = asset(basics.image);
+const ogImage = photo && Astro.site ? new URL(photo, Astro.site).href : undefined;
+const initials = basics.name.split(' ').map(w => w[0]).join('').slice(0, 2);
+---
+<Base title={`${basics.name} · ${basics.label}`} description={basics.summary} noindex={NOINDEX} image={ogImage}>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Back to top"><span class="logo">{initials}</span><span class="brand-name">{basics.name}</span></a>
+      <nav aria-label="Sections">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="theme" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <div class="hero-grid">
+      <div class="hero-text">
+      <p class="eyebrow">Hello, I'm</p>
+      <h1>{basics.name}</h1>
+      <p class="role">{basics.label}</p>
+      <p class="lead">{basics.summary}</p>
+      <div class="cta">
+        {linkedin && <a class="btn primary" href={linkedin.url} target="_blank" rel="noopener">LinkedIn</a>}
+        {github && <a class="btn" href={github.url} target="_blank" rel="noopener">GitHub</a>}
+        {hasEmail && <a class="btn" href={`mailto:${basics.email}`}>Email me</a>}
+        <button class="btn" type="button" id="print">Download PDF</button>
+      </div>
+      </div>
+      {photo && (
+        <img class="photo" src={photo} alt={`Portrait of ${basics.name}`} width="220" height="220" fetchpriority="high" />
+      )}
+      </div>
+      <dl class="stats">
+        <div><dt>Years</dt><dd>12+</dd></div>
+        <div><dt>Projects</dt><dd>{projects.length}</dd></div>
+        <div><dt>Clouds</dt><dd>AWS · GCP · Azure</dd></div>
+      </dl>
+    </section>
+
+    <section id="experience" class="wrap section">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        {sortedWork.map(w => (
+          <li>
+            <div class="when">{range(w.startDate, w.endDate)}</div>
+            <div class="what">
+              <h3>{w.position}</h3>
+              <p class="org">{w.name}</p>
+              {w.summary && <p>{w.summary}</p>}
+              {w.highlights?.length > 0 && <ul>{w.highlights.map(h => <li>{h}</li>)}</ul>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="projects" class="wrap section">
+      <h2>Projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects by technology">
+        <button class="chip active" type="button" data-filter="all" aria-pressed="true">All</button>
+        {activeFilters.map(f => <button class="chip" type="button" data-filter={f} aria-pressed="false">{f}</button>)}
+      </div>
+      <div class="grid">
+        {sortedProjects.map(p => (
+          <article class="card" data-tags={tagsFor(p).join('|')}>
+            <p class="meta">{range(p.startDate, p.endDate)}{p.entity ? ` · ${p.entity}` : ''}</p>
+            <h3>{p.name}</h3>
+            <p>{p.description}</p>
+            {p.keywords?.length > 0 && <ul class="tags">{p.keywords.map(k => <li>{k}</li>)}</ul>}
+          </article>
+        ))}
+      </div>
+      <p class="empty" id="empty" hidden>No projects match this filter.</p>
+    </section>
+
+    <section id="skills" class="wrap section">
+      <h2>Skills</h2>
+      <div class="skills">
+        {skills.map(g => (
+          <div class="skill-group">
+            <h3>{g.name}</h3>
+            <ul class="tags">{g.keywords.map(k => <li>{k}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      {certificates?.length > 0 && (
+        <div class="certs">
+          <h3>Certifications &amp; badges</h3>
+          <ul class="badges">
+            {certificates.map(c => {
+              const img = asset((c as any).image);
+              const inner = (
+                <>
+                  {img
+                    ? <img src={img} alt={`${c.name} badge`} width="96" height="96" loading="lazy" />
+                    : <span class="badge-ph" aria-hidden="true">★</span>}
+                  <span class="badge-name">{c.name}</span>
+                  {c.issuer && <span class="badge-issuer">{c.issuer}</span>}
+                  {c.date && <span class="badge-issuer">{c.date}</span>}
+                </>
+              );
+              return (
+                <li>
+                  {c.url
+                    ? <a class="badge" href={c.url} target="_blank" rel="noopener" title="Verify on Credly">{inner}</a>
+                    : <div class="badge">{inner}</div>}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+      {education?.length > 0 && (
+        <div class="certs">
+          <h3>Education</h3>
+          <ul>{education.map(e => <li>{[e.studyType, e.area].filter(Boolean).join(' in ')} — {e.institution}{e.endDate ? ` (${e.endDate})` : ''}</li>)}</ul>
+        </div>
+      )}
+    </section>
+
+    <section id="contact" class="wrap section contact">
+      <h2>Get in touch</h2>
+      <p>Open to conversations about senior Java, cloud-migration and tech-lead roles.</p>
+      <div class="cta">
+        {linkedin && <a class="btn primary" href={linkedin.url} target="_blank" rel="noopener">Message on LinkedIn</a>}
+        {hasEmail && <a class="btn" href={`mailto:${basics.email}`}>{basics.email}</a>}
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>© {new Date().getFullYear()} {basics.name}</span>
+    {lastModified && <span>Last updated {lastModified}</span>}
+  </footer>
+
+  <script>
+    // Theme toggle
+    const root = document.documentElement;
+    document.getElementById('theme')?.addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark' ||
+        (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch {}
+    });
+
+    // Download PDF = browser print dialog -> "Save as PDF" (print stylesheet makes it clean)
+    document.getElementById('print')?.addEventListener('click', () => window.print());
+
+    // Project filters
+    const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+    const cards = document.querySelectorAll<HTMLElement>('.card');
+    const empty = document.getElementById('empty');
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      const f = chip.dataset.filter!;
+      chips.forEach(c => { const on = c === chip; c.classList.toggle('active', on); c.setAttribute('aria-pressed', String(on)); });
+      let shown = 0;
+      cards.forEach(card => {
+        const match = f === 'all' || (card.dataset.tags ?? '').split('|').includes(f);
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    }));
+
+    // Highlight current section in the nav
+    const links = document.querySelectorAll<HTMLAnchorElement>('.nav nav a');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) links.forEach(l => l.classList.toggle('current', l.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+  </script>
+</Base>
