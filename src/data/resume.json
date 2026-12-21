@@ -133,7 +133,8 @@
     { "name": "Tools", "keywords": ["Git", "SVN", "JIRA", "Bitbucket", "IntelliJ", "Eclipse", "Postman", "SoapUI", "JMeter", "pgAdmin", "SQL Developer", "PL/SQL", "UNIX", "PowerShell"] }
   ],
   "certificates": [
-    { "name": "CCAF", "issuer": "Anthropic", "date": " June 05, 2026","image":"badges/claude-certified-architect-foundations.png", "url": "https://www.credly.com/badges/dd1b6229-861d-4bd5-90e2-9326dbd89354/public_url" }
+    { "name": "CCAF", "issuer": "Anthropic", "date": "June 05, 2026","image":"badges/claude-certified-architect-foundations.png", "url": "https://www.credly.com/badges/dd1b6229-861d-4bd5-90e2-9326dbd89354/public_url" },
+	{ "name": "Build with Gemini", "issuer": "Google Cloud", "date": "September 22, 2026","image":"badges/build-with-gemini.1.png", "url": "https://www.credly.com/badges/f5305797-c452-45ce-a60a-89a9f867f786/public_url" }
   ],
   "education": [],
   "languages": [],
