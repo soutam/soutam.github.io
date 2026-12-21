@@ -307,6 +307,14 @@
       "image": "/badges/build-with-gemini.1.png"
     }
   ],
+  "education": [
+    {
+      "institution": "WBUT",
+      "studyType": "BTech",
+      "area": "Electronics Communication Engineering",
+      "endDate": "2013"
+    }
+  ],
   "meta": {
     "lastModified": "2026-12-20"
   }
