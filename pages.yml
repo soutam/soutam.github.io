@@ -1,0 +1,102 @@
+# Pages CMS config: gives non-technical editors a form at https://app.pagescms.org
+# Everything saves back to src/data/resume.json as a normal Git commit.
+media:
+  input: public
+  output: /
+
+content:
+  - name: resume
+    label: Resume
+    type: file
+    path: src/data/resume.json
+    fields:
+      - name: basics
+        label: About you
+        type: object
+        fields:
+          - { name: name, label: Full name, type: string, required: true }
+          - { name: label, label: Job title, type: string, required: true }
+          - { name: image, label: Photo, type: image }
+          - { name: email, label: Public email, type: string }
+          - { name: summary, label: Summary, type: text }
+          - name: profiles
+            label: Profile links
+            type: object
+            list: true
+            fields:
+              - { name: network, label: Network (LinkedIn, GitHub), type: string }
+              - { name: url, label: Link, type: string }
+
+      - name: work
+        label: Employers
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - { name: name, label: Company, type: string, required: true }
+          - { name: position, label: Your role, type: string, required: true }
+          - { name: startDate, label: "Start (format 2024-03)", type: string, required: true }
+          - { name: endDate, label: "End (format 2024-03; leave empty if current)", type: string }
+          - { name: summary, label: Short description, type: text }
+          - { name: highlights, label: Highlights (one per item), type: string, list: true }
+
+      - name: projects
+        label: Projects
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - { name: name, label: Project name, type: string, required: true }
+          - { name: entity, label: Company, type: string }
+          - { name: startDate, label: "Start (format 2024-03)", type: string, required: true }
+          - { name: endDate, label: "End (format 2024-03; leave empty if ongoing)", type: string }
+          - { name: description, label: What it is and the result, type: text }
+          - { name: keywords, label: Technologies, type: string, list: true }
+
+      - name: skills
+        label: Skills
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - { name: name, label: Group name, type: string, required: true }
+          - { name: keywords, label: Skills, type: string, list: true }
+
+      - name: certificates
+        label: Certifications and badges
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: issuer, label: Issuer, type: string }
+          - { name: date, label: "Date (e.g. 2025-03)", type: string }
+          - { name: url, label: Credly or verification link, type: string }
+          - { name: image, label: Badge image, type: image }
+
+      - name: education
+        label: Education
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{institution}'
+        fields:
+          - { name: institution, label: School or university, type: string }
+          - { name: studyType, label: Degree, type: string }
+          - { name: area, label: Field of study, type: string }
+          - { name: endDate, label: Year finished, type: string }
+
+      - name: meta
+        label: Page footer
+        type: object
+        fields:
+          - { name: lastModified, label: "Last updated (format 2026-12-20)", type: string }

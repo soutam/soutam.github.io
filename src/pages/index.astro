@@ -20,10 +20,10 @@ const range = (s: string, e?: string) => `${fmt(s)} – ${fmt(e)}`;
 
 // Newest first; ongoing work always on top.
 const sortedProjects = [...projects].sort((a, b) =>
-  (b.endDate ?? '9999-99').localeCompare(a.endDate ?? '9999-99') ||
+  (b.endDate || '9999-99').localeCompare(a.endDate || '9999-99') ||
   b.startDate.localeCompare(a.startDate));
 const sortedWork = [...work].sort((a, b) =>
-  (b.endDate ?? '9999-99').localeCompare(a.endDate ?? '9999-99'));
+  (b.endDate || '9999-99').localeCompare(a.endDate || '9999-99'));
 
 const tagsFor = (p: { keywords?: string[] }) =>
   FILTERS.filter(f => (p.keywords ?? []).some(k => k.toLowerCase().includes(f.toLowerCase())));
