@@ -258,7 +258,8 @@
         "Azure Web Apps",
         "Azure Application Insights",
         "Google Cloud",
-        "AWS"
+        "AWS",
+        "Azure Function App"
       ]
     },
     {
@@ -320,6 +321,13 @@
       "awarder": "wewer",
       "date": "2023-09",
       "image": "/dummy-certificate1.png"
+    },
+    {
+      "title": "werwer",
+      "awarder": "werwerwerwr",
+      "date": "2023-5",
+      "summary": "ewewer",
+      "image": "/dummy-certificate1 - Copy.png"
     }
   ],
   "education": [
