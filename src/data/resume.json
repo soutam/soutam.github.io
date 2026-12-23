@@ -307,6 +307,15 @@
       "image": "/badges/build-with-gemini.1.png"
     }
   ],
+  "awards": [
+    {
+      "title": "Dummy",
+      "awarder": "XYZ",
+      "date": "2025-07",
+      "summary": "test",
+      "image": "/dummy-certificate.png"
+    }
+  ],
   "education": [
     {
       "institution": "WBUT",
