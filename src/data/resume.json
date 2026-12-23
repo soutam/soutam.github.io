@@ -314,6 +314,12 @@
       "date": "2025-07",
       "summary": "test",
       "image": "/dummy-certificate.png"
+    },
+    {
+      "title": "ewerwer",
+      "awarder": "wewer",
+      "date": "2023-09",
+      "image": "/dummy-certificate1.png"
     }
   ],
   "education": [
