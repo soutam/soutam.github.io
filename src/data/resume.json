@@ -308,42 +308,6 @@
       "image": "/badges/build-with-gemini.1.png"
     }
   ],
-  "awards": [
-    {
-      "title": "Dummy",
-      "awarder": "XYZ",
-      "date": "2025-07",
-      "summary": "test",
-      "image": "/dummy-certificate.png"
-    },
-    {
-      "title": "ewerwer",
-      "awarder": "wewer",
-      "date": "2023-09",
-      "image": "/dummy-certificate1.png"
-    },
-    {
-      "title": "werwer",
-      "awarder": "werwerwerwr",
-      "date": "2023-5",
-      "summary": "ewewer",
-      "image": "/dummy-certificate1 - Copy.png"
-    },
-    {
-      "title": "rwerwerwr",
-      "awarder": "werwer",
-      "date": "2026-07",
-      "summary": "wrwer",
-      "image": "/dummy-certificate1 - Copy - Copy.png"
-    },
-    {
-      "title": "dfgdfgdfg",
-      "awarder": "dfgdfgdgf",
-      "date": "2026-09",
-      "summary": "dfdfgdfg",
-      "image": "/dummy-certificate1 - Copy - Copy (2).png"
-    }
-  ],
   "education": [
     {
       "institution": "WBUT",
