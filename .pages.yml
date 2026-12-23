@@ -82,6 +82,20 @@ content:
           - { name: url, label: Credly or verification link, type: string }
           - { name: image, label: Badge image, type: image }
 
+      - name: awards
+        label: Awards and recognition
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - { name: title, label: Award, type: string, required: true }
+          - { name: awarder, label: Given by, type: string }
+          - { name: date, label: "Date (format 2024-06)", type: string }
+          - { name: summary, label: What it was for, type: text }
+          - { name: image, label: Photo of the award (optional), type: image }
+
       - name: education
         label: Education
         type: object

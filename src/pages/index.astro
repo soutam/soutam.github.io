@@ -3,6 +3,10 @@ import Base from '../layouts/Base.astro';
 import resume from '../data/resume.json';
 
 const { basics, work, projects, skills, certificates, education } = resume;
+// Optional section: appears only when at least one award exists in resume.json
+const awards: { title: string; awarder?: string; date?: string; summary?: string; image?: string }[] =
+  ((resume as any).awards ?? []).filter((a: any) => a?.title);
+const sortedAwards = [...awards].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
 // ---- Site settings (edit here, not in the JSON) -----------------------------
 const NOINDEX = false; // true = ask search engines not to list this page
@@ -50,6 +54,7 @@ const initials = basics.name.split(' ').map(w => w[0]).join('').slice(0, 2);
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
+        {sortedAwards.length > 0 && <a href="#awards">Awards</a>}
         <a href="#contact">Contact</a>
       </nav>
       <button id="theme" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
@@ -165,6 +170,30 @@ const initials = basics.name.split(' ').map(w => w[0]).join('').slice(0, 2);
       )}
     </section>
 
+    {sortedAwards.length > 0 && (
+      <section id="awards" class="wrap section">
+        <h2>Awards &amp; recognition</h2>
+        <ul class="awards">
+          {sortedAwards.map(a => (
+            <li>
+              {a.image && (
+                <button type="button" class="thumb" data-full={asset(a.image)} data-caption={a.title}
+                  aria-label={`View larger photo: ${a.title}`}>
+                  <img src={asset(a.image)} alt="" loading="lazy" />
+                  <span class="zoom" aria-hidden="true">Enlarge</span>
+                </button>
+              )}
+              <h3>{a.title}</h3>
+              {(a.awarder || a.date) && (
+                <p class="meta">{[a.awarder, a.date ? fmt(a.date) : ''].filter(Boolean).join(' · ')}</p>
+              )}
+              {a.summary && <p>{a.summary}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     <section id="contact" class="wrap section contact">
       <h2>Get in touch</h2>
       <p>Open to conversations about senior Java, cloud-migration and tech-lead roles.</p>
@@ -180,7 +209,32 @@ const initials = basics.name.split(' ').map(w => w[0]).join('').slice(0, 2);
     {lastModified && <span>Last updated {lastModified}</span>}
   </footer>
 
+  <dialog id="lightbox" aria-label="Enlarged photo">
+    <div class="lb-body">
+      <form method="dialog"><button class="lb-close" aria-label="Close enlarged photo">✕</button></form>
+      <img id="lb-img" alt="" />
+      <p id="lb-cap"></p>
+    </div>
+  </dialog>
+
   <script>
+    // Click-to-enlarge for award photos (native <dialog>: Esc closes, focus is trapped)
+    const lb = document.getElementById('lightbox') as HTMLDialogElement | null;
+    const lbImg = document.getElementById('lb-img') as HTMLImageElement | null;
+    const lbCap = document.getElementById('lb-cap');
+    document.querySelectorAll<HTMLButtonElement>('.thumb').forEach(btn =>
+      btn.addEventListener('click', () => {
+        if (!lb || !lbImg) return;
+        lbImg.src = btn.dataset.full ?? '';
+        lbImg.alt = btn.dataset.caption ?? '';
+        if (lbCap) lbCap.textContent = btn.dataset.caption ?? '';
+        document.body.style.overflow = 'hidden';
+        lb.showModal();
+      }));
+    // Click on the dark area outside the photo closes it
+    lb?.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+    lb?.addEventListener('close', () => { document.body.style.overflow = ''; });
+
     // Theme toggle
     const root = document.documentElement;
     document.getElementById('theme')?.addEventListener('click', () => {

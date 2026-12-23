@@ -144,3 +144,26 @@ a.badge:hover { border-color: var(--accent); transform: translateY(-2px); transi
 .badge-name { font-weight: 600; font-size: .92rem; line-height: 1.3; }
 .badge-issuer { color: var(--muted); font-size: .78rem; }
 @media print { .photo { width: 3cm; box-shadow: none; } .hero-grid { grid-template-columns: 1fr auto; } .badge { box-shadow: none; } }
+
+/* Awards */
+.awards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.awards li { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 1rem 1.2rem; box-shadow: var(--shadow); break-inside: avoid; }
+.awards h3 { font-size: 1.05rem; margin-bottom: .2rem; }
+.awards p { color: var(--muted); font-size: .95rem; margin-bottom: 0; }
+.awards .meta { font-family: var(--mono); font-size: .78rem; color: var(--accent); margin-bottom: .4rem; }
+
+/* Award photo thumbnail + enlarge pop-up */
+.awards li { display: flex; flex-direction: column; }
+.thumb { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; padding: 0; margin-bottom: .8rem; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--accent-soft); cursor: zoom-in; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
+.thumb:hover img { transform: scale(1.04); }
+.zoom { position: absolute; right: .5rem; bottom: .5rem; padding: .15rem .55rem; border-radius: 999px; background: rgb(0 0 0 / .62); color: #fff; font-size: .75rem; }
+
+dialog#lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; overflow: visible; color: #fff; }
+dialog#lightbox::backdrop { background: rgb(0 0 0 / .84); }
+.lb-body { position: relative; display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+#lb-img { max-width: min(96vw, 1200px); max-height: 80vh; object-fit: contain; border-radius: 10px; background: #fff; }
+#lb-cap { margin: 0; font-size: .95rem; text-align: center; }
+.lb-close { position: absolute; top: .5rem; right: .5rem; z-index: 1; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: rgb(0 0 0 / .7); color: #fff; font-size: 1.1rem; cursor: pointer; }
+.lb-close:hover { background: #000; }
+@media print { dialog#lightbox { display: none !important; } .zoom { display: none; } }
